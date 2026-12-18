@@ -2,3 +2,4 @@ build/
 .claude/
 node_modules/
 *.log
+.impeccable/
