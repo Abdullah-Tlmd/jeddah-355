@@ -119,7 +119,8 @@
     img.alt = `${w.chapter} — ${w.title}، الشريحة ${p}`;
     $("#vChapter").textContent = w.chapter; $("#vItem").textContent = w.kind === "it" && w.title !== w.chapter ? w.title : w.part;
     $("#vCount").textContent = `${p} / ${TOTAL}`;
-    $("#vPrev").disabled = p === 1; $("#vNext").disabled = p === TOTAL;
+    $("#vPrev").disabled = $("#vPrev2").disabled = p === 1; $("#vNext").disabled = $("#vNext2").disabled = p === TOTAL;
+    $("#vCnt2").textContent = `${p} / ${TOTAL}`; $("#vBar").style.width = `${(p / TOTAL) * 100}%`;
     strip.querySelectorAll("[aria-current]").forEach(b => b.removeAttribute("aria-current"));
     const tb = strip.querySelector(`[data-p="${p}"]`);
     if (tb) { tb.setAttribute("aria-current", "true"); strip.scrollTo({ left: tb.offsetLeft - strip.clientWidth / 2 + tb.clientWidth / 2 + 0, behavior: "smooth" }); }
@@ -132,7 +133,7 @@
   function openViewer(p) {
     lastFocus = document.activeElement; buildStrip();
     isOpen = true; V.hidden = false; document.body.classList.add("lock");
-    setPage(p || 1);
+    setPage(p || 1); setRot(rot); maybeHint();
     $("#vClose").focus({ preventScroll: true });
   }
   function closeViewer() {
@@ -147,15 +148,36 @@
     stage.classList.toggle("zoomed", z); $("#vZoom").setAttribute("aria-pressed", z);
     if (z) requestAnimationFrame(() => { stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2 * (document.dir === "rtl" ? 1 : 1); });
   }
+  let rot = sessionStorage.getItem("rot") === "1";
+  function fitRot() {
+    if (!rot) { img.style.width = ""; return; }
+    const w = Math.min(stage.clientHeight - 6, (stage.clientWidth - 6) * 16 / 9);
+    img.style.width = Math.max(100, w) + "px"; img.style.height = "auto";
+  }
+  function setRot(on) {
+    rot = on; sessionStorage.setItem("rot", on ? "1" : "0");
+    if (on) zoom(false);
+    stage.classList.toggle("rot", on); $("#vRot").setAttribute("aria-pressed", on); fitRot();
+  }
+  addEventListener("resize", () => { if (isOpen) fitRot(); });
+  $("#vRot").onclick = () => { setRot(!rot); $("#vHint").hidden = true; };
+  $("#vHintGo").onclick = () => { setRot(true); $("#vHint").hidden = true; };
+  $("#vHintX").onclick = () => { $("#vHint").hidden = true; sessionStorage.setItem("hint", "1"); };
+  function maybeHint() {
+    const portrait = matchMedia("(orientation: portrait) and (max-width: 700px)").matches;
+    if (portrait && !rot && !sessionStorage.getItem("hint")) {
+      sessionStorage.setItem("hint", "1"); const h = $("#vHint"); h.hidden = false; setTimeout(() => { h.hidden = true; }, 9000);
+    }
+  }
   function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 1800); }
 
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openViewer(+b.dataset.open)));
   $("#vClose").onclick = closeViewer;
-  $("#vNext").onclick = () => setPage(cur + 1);
-  $("#vPrev").onclick = () => setPage(cur - 1);
+  $("#vNext").onclick = $("#vNext2").onclick = () => setPage(cur + 1);
+  $("#vPrev").onclick = $("#vPrev2").onclick = () => setPage(cur - 1);
   $("#vMenu").onclick = () => panelOpen(!panel.classList.contains("open"));
   $("#vZoom").onclick = () => zoom();
-  stage.addEventListener("click", e => { if (e.target === img || e.target === stage) zoom(); });
+  stage.addEventListener("dblclick", e => { if (e.target === img || e.target === stage) zoom(); });
   $("#vFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : V.requestFullscreen && V.requestFullscreen();
   $("#vShare").onclick = async () => {
     const url = `${location.origin}${location.pathname}#/s/${cur}`;
@@ -183,12 +205,13 @@
   stage.addEventListener("touchend", e => {
     if (stage.classList.contains("zoomed")) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) setPage(dx < 0 ? cur + 1 : cur - 1);
+    if (stage.classList.contains("rot")) { if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.4) setPage(dy > 0 ? cur + 1 : cur - 1); }
+    else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) setPage(dx > 0 ? cur + 1 : cur - 1);
   }, { passive: true });
 
   /* رابط مباشر لشريحة */
-  const fromHash = () => { const m = location.hash.match(/^#\/s\/(\d+)/); if (m) openViewer(+m[1]); };
-  addEventListener("hashchange", () => { const m = location.hash.match(/^#\/s\/(\d+)/); if (m && !isOpen) openViewer(+m[1]); });
+  const fromHash = () => { const m = location.hash.match(/^#(?:\/s\/|s=)(\d+)/); if (m) openViewer(+m[1]); };
+  addEventListener("hashchange", () => { const m = location.hash.match(/^#(?:\/s\/|s=)(\d+)/); if (m && !isOpen) openViewer(+m[1]); });
   fromHash();
 
   /* ظهور تدريجي وحجم صورة الواجهة */

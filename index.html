@@ -15,10 +15,10 @@
 <link rel="canonical" href="https://abodif152018-glitch.github.io/jeddah-355/">
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="slides/001.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
-<div class="bgmap" aria-hidden="true"><div class="bgmap-in" id="bgImg"><img src="bg-base.webp?v=6" alt="" width="2000" height="2333"><img src="bg-jeddah.svg?v=6" alt="" width="2000" height="2333"></div></div>
+<div class="bgmap" aria-hidden="true"><div class="bgmap-in" id="bgImg"><img src="bg-base.webp?v=7" alt="" width="2000" height="2333"><img src="bg-jeddah.svg?v=7" alt="" width="2000" height="2333"></div></div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
@@ -115,6 +115,7 @@
     <div class="v-actions">
       <span class="v-count" id="vCount" aria-live="polite"></span>
       <button class="v-btn" id="vMenu" aria-label="الفهرس" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="v-btn" id="vRot" aria-label="تدوير الشريحة لتملأ الشاشة" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 8l-2 2 2 2M2 10h4"/></svg></button>
       <button class="v-btn" id="vZoom" aria-label="تكبير"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></button>
       <button class="v-btn" id="vFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="v-btn" id="vShare" aria-label="نسخ رابط الشريحة"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
@@ -126,11 +127,18 @@
     <button class="v-arrow v-next" id="vNext" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <aside class="v-panel" id="vPanel" aria-label="فهرس العرض"><div id="vToc"></div></aside>
   </div>
+  <div class="v-hint" id="vHint" hidden><span>الشريحة أوضح مع تدويرها</span><button id="vHintGo">دوّرها</button><button id="vHintX" aria-label="إخفاء">×</button></div>
+  <div class="v-foot">
+    <button class="v-pn" id="vPrev2" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="v-prog"><i id="vBar"></i></div>
+    <span class="v-cnt" id="vCnt2"></span>
+    <button class="v-pn" id="vNext2" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
   <div class="v-strip" id="vStrip" aria-label="الشرائح المصغرة"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
