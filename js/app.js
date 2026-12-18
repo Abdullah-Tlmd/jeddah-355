@@ -16,7 +16,7 @@
   }));
   flat.sort((a, b) => a.page - b.page || (a.kind === "ch" ? -1 : 1));
   const where = p => { let r = flat[0]; for (const f of flat) { if (f.page <= p) r = f; else break; } return r; };
-  const chaptersCount = S.parts.reduce((n, p) => n + p.chapters.length, 0) + S.parts.reduce((n, p) => n + p.chapters.reduce((m, c) => m + c[3].length, 0), 0);
+  const chaptersCount = new Set(flat.map(f => f.page)).size;
   $("#f-ch").textContent = AR(chaptersCount);
   $("#f-slides").textContent = AR(TOTAL);
 
@@ -44,7 +44,7 @@
       c.onclick = () => openViewer(it[1]);
       chips.appendChild(c);
     });
-    card.append(head, chips);
+    card.append(head); if (ch[3].length) card.append(chips); else head.style.marginBottom = "0";
     return card;
   }
   function render() {
