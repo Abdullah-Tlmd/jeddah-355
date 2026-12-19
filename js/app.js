@@ -19,6 +19,18 @@
   const where = p => { let r = flat[0]; for (const f of flat) { if (f.page <= p) r = f; else break; } return r; };
   const chaptersCount = new Set(flat.map(f => f.page)).size;
 
+  /* ===== شاشة الترحيب ===== */
+  const root = document.documentElement, wel = $("#welcome"), wRate = $("#wRate"), wEnter = $("#wEnter"), navRate = $("#navRate");
+  if (S.rateUrl) { wRate.href = S.rateUrl; navRate.href = S.rateUrl; navRate.hidden = false; }
+  else { wRate.removeAttribute("href"); wRate.setAttribute("aria-disabled", "true"); $(".w-go", wRate).textContent = "الرابط قريباً"; }
+  const enter = () => {
+    try { sessionStorage.setItem("entered", "1"); } catch (e) {}
+    wel.classList.add("out");
+    setTimeout(() => { root.classList.remove("wl"); wel.classList.remove("out"); window.scrollTo(0, 0); }, 480);
+  };
+  wEnter.addEventListener("click", enter);
+  if (root.classList.contains("wl")) setTimeout(() => wEnter.focus({ preventScroll: true }), 300);
+
   /* ===== الفهرس ===== */
   const tabs = $("#tabs"), toc = $("#toc"), q = $("#q"), none = $("#noresult");
   const parts = S.parts.filter(p => p.id !== "intro");
