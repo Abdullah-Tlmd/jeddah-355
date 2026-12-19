@@ -7,7 +7,7 @@ window.SITE = {
     { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "" },
     { id: "eyad-s", name: "إياد بندر السلمي",         role: "المركز وأنشطة المدينة",          linkedin: "https://www.linkedin.com/in/eyad-alsulami-782717363/", photo: "team/eyad-s.jpg" },
     { id: "musab",  name: "مصعب عمر آل إبراهيم",      role: "النقل والمرور",                  linkedin: "https://www.linkedin.com/in/mosab-ibraheem-6a5734399/", photo: "team/musab.jpg" },
-    { id: "mohammed", name: "محمد عبدالمحسن الشمري",  role: "الخدمات التعليمية والصحية",      linkedin: "", photo: "" },
+    { id: "mohammed", name: "محمد عبدالمحسن الشمري",  role: "الخدمات التعليمية والصحية",      linkedin: "https://www.linkedin.com/in/mohammed-a-alshammari-18b6993aa", photo: "" },
     { id: "faisal", name: "فيصل ناصر العمري",         role: "الخدمات المجتمعية",              linkedin: "https://www.linkedin.com/in/faisal-alamri-0b4a113b4", photo: "team/faisal.jpg" },
     { id: "eyad-d", name: "إياد خيرات دغريري",        role: "الحدائق والفراغات المفتوحة",      linkedin: "https://www.linkedin.com/in/eyad-dighriri-89b022437", photo: "team/eyad-d.jpg" },
     { id: "ammar",  name: "عمار سمير قاروت",          role: "المياه والصرف الصحي والنفايات",   linkedin: "https://www.linkedin.com/in/ammar-garoot-849965405", photo: "team/ammar.jpg" },
