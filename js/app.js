@@ -17,8 +17,6 @@
   flat.sort((a, b) => a.page - b.page || (a.kind === "ch" ? -1 : 1));
   const where = p => { let r = flat[0]; for (const f of flat) { if (f.page <= p) r = f; else break; } return r; };
   const chaptersCount = new Set(flat.map(f => f.page)).size;
-  $("#f-ch").textContent = AR(chaptersCount);
-  $("#f-slides").textContent = AR(TOTAL);
 
   /* ===== الفهرس ===== */
   const tabs = $("#tabs"), toc = $("#toc"), q = $("#q"), none = $("#noresult");
