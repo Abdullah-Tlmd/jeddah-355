@@ -253,3 +253,8 @@ body.lock{overflow:hidden}
 .bgmap-in{width:max(100vw,1100px);aspect-ratio:3333/4600}
 .bgmap-in picture{display:contents}
 @media (max-width:700px){.bgmap-in{width:230vw}}
+
+/* خلفية بأسلوب الخريطة الاستراتيجية: بحر كحلي مخضر، يابسة رملية، عمران أصفر */
+.bgmap{background:#1a4050}
+.bgmap::after{background:rgba(251,251,253,.5)}
+:root{--ink2:#3a3a3d;--ink3:#505055}
