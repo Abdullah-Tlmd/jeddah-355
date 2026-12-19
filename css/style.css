@@ -230,4 +230,4 @@ body.lock{overflow:hidden}
 }
 @media (max-width:900px),(pointer:coarse){.v-count{display:none}}
 
-.fact b small{font-size:.32em;font-weight:600;letter-spacing:0;margin-inline-start:.25em;color:var(--ink2)}
+.fact b small{font-size:clamp(15px,2.4vw,27px);font-weight:600;letter-spacing:0;margin-inline-start:.25em;color:var(--ink2)}
