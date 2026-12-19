@@ -242,3 +242,7 @@ body.lock{overflow:hidden}
 .facts{row-gap:clamp(40px,5vw,64px)}
 .fact b{font-size:clamp(32px,4.2vw,56px)}
 @media (max-width:900px){.fact b{font-size:clamp(30px,8.4vw,48px)}}
+
+.facts{grid-template-columns:repeat(5,1fr)}
+.fact b{font-size:clamp(30px,3.6vw,52px)}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.fact:last-child{grid-column:1/-1}.fact b{font-size:clamp(30px,8.4vw,48px)}}
