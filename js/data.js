@@ -17,7 +17,7 @@ window.SITE = {
     ],
     note: { entry: 92089488, q: "هل لديك أي ملاحظات أو مقترحات لمساعدتنا على تطوير المشروع؟" }
   },
-  rev: { 585: 2 },   // أرقام الشرائح التي استُبدلت صورتها (لتجاوز الذاكرة المؤقتة)
+  rev: { 585: 2, 688: 2 },   // أرقام الشرائح التي استُبدلت صورتها (لتجاوز الذاكرة المؤقتة)
   team: [
     { id: "hani",   name: "هاني صالح بافضل",         role: "استعمالات الأراضي والمخطط العام", linkedin: "https://www.linkedin.com/in/hani-bafadhl-9809a7415", photo: "team/hani.jpg" },
     { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "team/abdulelah.jpg" },
