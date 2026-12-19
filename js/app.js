@@ -160,10 +160,9 @@
 
   /* ===== الفريق (في الشاشة الترحيبية) ===== */
   const wt = $("#wTeam");
-  const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>';
   [...S.team].sort((x, y) => (y.id === "abdullah") - (x.id === "abdullah")).forEach(m => {
     const li = el("li");
-    const a = el("a", "w-m", `${LI}<span class="w-mt"><b>${m.name}</b><small>${m.role}</small></span>`);
+    const a = el("a", "w-m", `<span class="w-ph"><img src="${m.photo}" alt="صورة ${m.name}" loading="lazy"></span><b>${m.name}</b><small>${m.role}</small>`);
     a.href = m.linkedin; a.target = "_blank"; a.rel = "noopener noreferrer";
     a.setAttribute("aria-label", `${m.name} على لينكدإن`);
     li.appendChild(a); wt.appendChild(li);
