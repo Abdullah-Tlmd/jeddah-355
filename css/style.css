@@ -286,3 +286,5 @@ html.wl body{overflow:hidden}
 html.wl main,html.wl .nav,html.wl .foot{visibility:hidden}
 .welcome{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .welcome::before{content:"";position:fixed;inset:0;background:rgba(251,251,253,.42);z-index:-1}
+
+.w-title{font-size:clamp(30px,5.4vw,56px)}
