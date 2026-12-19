@@ -16,7 +16,7 @@
 <script>try{if(!sessionStorage.getItem("entered")&&!/#(\/s\/|s=)\d+/.test(location.hash)&&!/[?&]enter=1/.test(location.search))document.documentElement.classList.add("wl")}catch(e){}</script>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cover.webp?v=29" as="image">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
 <div class="bgmap" aria-hidden="true"><div class="bgmap-in" id="bgImg"><picture><source media="(max-width:700px)" srcset="bg-map-m.webp?v=29"><img src="bg-map.webp?v=29" alt="" width="3333" height="4600"></picture></div></div>
@@ -49,6 +49,7 @@
     <a class="brand" href="#top" aria-label="جدة، الصفحة الرئيسية"><span class="brand-mark">جدة</span><span class="brand-sub">URP355</span></a>
     <nav class="nav-links" aria-label="التنقل الرئيسي">
       <a href="#index">الفهرس</a>
+      <a href="#posters">البوسترات</a>
       <a href="#team">الفريق</a>
       <a href="#about">عن العمل</a>
       <a href="#/rate" id="navRate">قيّم البوسترات</a>
@@ -95,6 +96,14 @@
   <p id="noresult" class="noresult" hidden>ما وجدنا بنداً بهذا الاسم. جرّب كلمة أقصر.</p>
 </section>
 
+<section class="sec" id="posters">
+  <div class="sec-head reveal">
+    <h2>البوسترات</h2>
+    <p>اللوحات كما طُبعت. افتح أي بوستر وقرّب بإصبعين أو بعجلة الفأرة، وتظهر التفاصيل بدقتها الكاملة.</p>
+  </div>
+  <ul class="pgrid" id="pGrid"></ul>
+</section>
+
 <section class="sec sec-tint" id="team">
   <div class="sec-head reveal">
     <h2>الفريق</h2>
@@ -134,6 +143,22 @@
 </footer>
 
 
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-top">
+    <button class="pv-btn" id="pvClose" aria-label="إغلاق">&#10005;</button>
+    <div class="pv-name"><b id="pvTitle"></b><span id="pvSub"></span></div>
+    <div class="pv-tools">
+      <button class="pv-btn" id="pvOut" aria-label="تصغير">&minus;</button>
+      <button class="pv-btn" id="pvIn" aria-label="تكبير">+</button>
+      <button class="pv-btn pv-txt" id="pvFit">ملاءمة</button>
+      <button class="pv-btn pv-txt" id="pv100">100٪</button>
+    </div>
+  </div>
+  <div class="pv-stage" id="pvStage"><div class="pv-world" id="pvWorld"></div></div>
+  <div class="pv-hint" id="pvHint">قرّب بإصبعين أو اسحب للتنقل</div>
+  <div class="pv-zoom" id="pvZoom"></div>
+</div>
 <section class="rate" id="rate" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
   <div class="r-top"><button class="v-btn r-close" id="rClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="r-in">
@@ -189,7 +214,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/data.js?v=37"></script>
+<script src="js/data.js?v=38"></script>
 <script src="js/app.js?v=30"></script>
+<script src="js/posters.js?v=1"></script>
 </body>
 </html>
