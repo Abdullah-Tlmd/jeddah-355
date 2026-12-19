@@ -226,7 +226,7 @@
   const moveBg = () => {
     const max = document.documentElement.scrollHeight - innerHeight; if (max <= 0) return;
     const t = scrollY / max, over = Math.max(0, bg.offsetHeight - innerHeight);
-    bg.style.transform = `translate3d(-50%, ${(-(0.32 + 0.68 * t) * over).toFixed(1)}px, 0)`;
+    bg.style.transform = `translate3d(-50%, ${(-(0.30 + 0.70 * t) * over).toFixed(1)}px, 0)`;
   };
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { addEventListener("scroll", moveBg, { passive: true }); addEventListener("resize", moveBg); bg.addEventListener("load", moveBg); moveBg(); }
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { addEventListener("scroll", onScroll, { passive: true }); onScroll(); }

@@ -246,3 +246,10 @@ body.lock{overflow:hidden}
 .facts{grid-template-columns:repeat(5,1fr)}
 .fact b{font-size:clamp(30px,3.6vw,52px)}
 @media (max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}.fact:last-child{grid-column:1/-1}.fact b{font-size:clamp(30px,8.4vw,48px)}}
+
+/* خلفية جدة الجديدة: خريطة كارتوغرافية هادئة (مباني حقيقية، ساحل حقيقي، بحر متدرج) */
+.bgmap{background:#f2ebdd}
+.bgmap::after{background:rgba(251,251,253,.34)}
+.bgmap-in{width:max(100vw,1100px);aspect-ratio:3333/4600}
+.bgmap-in picture{display:contents}
+@media (max-width:700px){.bgmap-in{width:230vw}}
