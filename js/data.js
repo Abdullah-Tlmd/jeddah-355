@@ -5,7 +5,7 @@ window.SITE = {
   rev: { 585: 2 },   // أرقام الشرائح التي استُبدلت صورتها (لتجاوز الذاكرة المؤقتة)
   team: [
     { id: "hani",   name: "هاني صالح بافضل",         role: "استعمالات الأراضي والمخطط العام", linkedin: "https://www.linkedin.com/in/hani-bafadhl-9809a7415", photo: "team/hani.jpg" },
-    { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "" },
+    { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "team/abdulelah.jpg" },
     { id: "eyad-s", name: "إياد بندر السلمي",         role: "المركز وأنشطة المدينة",          linkedin: "https://www.linkedin.com/in/eyad-alsulami-782717363/", photo: "team/eyad-s.jpg" },
     { id: "musab",  name: "مصعب عمر آل إبراهيم",      role: "النقل والمرور",                  linkedin: "https://www.linkedin.com/in/mosab-ibraheem-6a5734399/", photo: "team/musab.jpg" },
     { id: "mohammed", name: "محمد عبدالمحسن الشمري",  role: "الخدمات التعليمية والصحية",      linkedin: "https://www.linkedin.com/in/mohammed-a-alshammari-18b6993aa", photo: "team/mohammed.jpg" },
