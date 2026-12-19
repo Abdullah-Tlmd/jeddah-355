@@ -1,5 +1,5 @@
 // بيانات الموقع: الفريق والفهرس. الصفحات مأخوذة من ملف العرض الكامل (732 شريحة).
-// لإضافة حساب لينكدإن أو صورة لطالب: عبّئ linkedin وphoto (مثال: "team/hani.jpg").
+// لإضافة حساب لينكدإن لطالب: عبّئ linkedin.
 window.SITE = {
   total: 771,
   // تقييم اللوحات: نفس أسئلة النموذج الأصلي، وتُرسل الإجابات إلى النموذج نفسه (تظهر في ردود Google Forms)
@@ -28,16 +28,16 @@ window.SITE = {
   ver: 3,   // يتغير عند إعادة ترقيم الشرائح من 312 فصاعدا
   rev: { 624: 2, 727: 2 },   // أرقام الشرائح التي استُبدلت صورتها (لتجاوز الذاكرة المؤقتة)
   team: [
-    { id: "hani",   name: "هاني صالح بافضل",         role: "استعمالات الأراضي والمخطط العام", linkedin: "https://www.linkedin.com/in/hani-bafadhl-9809a7415", photo: "team/hani.jpg" },
-    { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "team/abdulelah.jpg" },
-    { id: "eyad-s", name: "إياد بندر السلمي",         role: "المركز وأنشطة المدينة",          linkedin: "https://www.linkedin.com/in/eyad-alsulami-782717363/", photo: "team/eyad-s.jpg" },
-    { id: "musab",  name: "مصعب عمر آل إبراهيم",      role: "النقل والمرور",                  linkedin: "https://www.linkedin.com/in/mosab-ibraheem-6a5734399/", photo: "team/musab.jpg" },
-    { id: "mohammed", name: "محمد عبدالمحسن الشمري",  role: "الخدمات التعليمية والصحية",      linkedin: "https://www.linkedin.com/in/mohammed-a-alshammari-18b6993aa", photo: "team/mohammed.jpg" },
-    { id: "faisal", name: "فيصل ناصر العمري",         role: "الخدمات المجتمعية",              linkedin: "https://www.linkedin.com/in/faisal-alamri-0b4a113b4", photo: "team/faisal.jpg" },
-    { id: "eyad-d", name: "إياد خيرات دغريري",        role: "الحدائق والفراغات المفتوحة",      linkedin: "https://www.linkedin.com/in/eyad-dighriri-89b022437", photo: "team/eyad-d.jpg" },
-    { id: "ammar",  name: "عمار سمير قاروت",          role: "المياه والصرف الصحي والنفايات",   linkedin: "https://www.linkedin.com/in/ammar-garoot-849965405", photo: "team/ammar.jpg" },
-    { id: "abdullah", name: "عبدالله طلال المحمدي",   role: "الكهرباء والاتصالات والسيول والبيئة", linkedin: "https://www.linkedin.com/in/abdullah-al-mohammadi-477955216", photo: "team/abdullah.jpg" },
-    { id: "basim",  name: "باسم الحسين هيج",          role: "الطابع العمراني",                linkedin: "https://www.linkedin.com/in/basem-haij-9619053a7/", photo: "team/basim.jpg" }
+    { id: "hani",   name: "هاني صالح بافضل",         role: "استعمالات الأراضي والمخطط العام", linkedin: "https://www.linkedin.com/in/hani-bafadhl-9809a7415" },
+    { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349" },
+    { id: "eyad-s", name: "إياد بندر السلمي",         role: "المركز وأنشطة المدينة",          linkedin: "https://www.linkedin.com/in/eyad-alsulami-782717363/" },
+    { id: "musab",  name: "مصعب عمر آل إبراهيم",      role: "النقل والمرور",                  linkedin: "https://www.linkedin.com/in/mosab-ibraheem-6a5734399/" },
+    { id: "mohammed", name: "محمد عبدالمحسن الشمري",  role: "الخدمات التعليمية والصحية",      linkedin: "https://www.linkedin.com/in/mohammed-a-alshammari-18b6993aa" },
+    { id: "faisal", name: "فيصل ناصر العمري",         role: "الخدمات المجتمعية",              linkedin: "https://www.linkedin.com/in/faisal-alamri-0b4a113b4" },
+    { id: "eyad-d", name: "إياد خيرات دغريري",        role: "الحدائق والفراغات المفتوحة",      linkedin: "https://www.linkedin.com/in/eyad-dighriri-89b022437" },
+    { id: "ammar",  name: "عمار سمير قاروت",          role: "المياه والصرف الصحي والنفايات",   linkedin: "https://www.linkedin.com/in/ammar-garoot-849965405" },
+    { id: "abdullah", name: "عبدالله طلال المحمدي",   role: "الكهرباء والاتصالات والسيول والبيئة", linkedin: "https://www.linkedin.com/in/abdullah-al-mohammadi-477955216" },
+    { id: "basim",  name: "باسم الحسين هيج",          role: "الطابع العمراني",                linkedin: "https://www.linkedin.com/in/basem-haij-9619053a7/" }
   ],
   // كل فصل: [عنوان الغلاف الأحمر، صفحته، المسؤول، [[غلاف أبيض، صفحته], ...]]
   // الفهرس مبني على الأغلفة فقط (الحمراء والبيضاء بصورة المشربية).

@@ -16,7 +16,7 @@
 <script>try{if(!sessionStorage.getItem("entered")&&!/#(\/s\/|s=)\d+/.test(location.hash)&&!/[?&]enter=1/.test(location.search))document.documentElement.classList.add("wl")}catch(e){}</script>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cover.webp?v=29" as="image">
-<link rel="stylesheet" href="css/style.css?v=41">
+<link rel="stylesheet" href="css/style.css?v=42">
 </head>
 <body>
 <div class="bgmap" aria-hidden="true"><div class="bgmap-in" id="bgImg"><picture><source media="(max-width:700px)" srcset="bg-map-m.webp?v=29"><img src="bg-map.webp?v=29" alt="" width="3333" height="4600"></picture></div></div>
@@ -37,9 +37,13 @@
       <button class="w-card" id="wEnter" type="button">
         <span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
         <span class="w-h">تفاصيل العمل</span>
-        <span class="w-p">تعرّف على الفريق، وتصفح الفهرس التفاعلي وكل شرائح الدراسة.</span>
+        <span class="w-p">تصفح الفهرس التفاعلي وكل شرائح الدراسة.</span>
         <span class="w-go">ادخل الموقع <i aria-hidden="true">‹</i></span>
       </button>
+    </div>
+    <div class="w-team">
+      <h3 class="w-th">فريق العمل على لينكدإن</h3>
+      <ul class="w-tl" id="wTeam"></ul>
     </div>
   </div>
 </section>
@@ -50,7 +54,6 @@
     <nav class="nav-links" aria-label="التنقل الرئيسي">
       <a href="#index">الفهرس</a>
       <a href="#posters">البوسترات</a>
-      <a href="#team">الفريق</a>
       <a href="#about">عن العمل</a>
       <a href="#/rate" id="navRate">قيّم البوسترات</a>
     </nav>
@@ -103,14 +106,6 @@
     <p>اللوحات كما طُبعت. افتح أي بوستر وقرّب بإصبعين أو بعجلة الفأرة، وتظهر التفاصيل بدقتها الكاملة.</p>
   </div>
   <ul class="pgrid" id="pGrid"></ul>
-</section>
-
-<section class="sec sec-tint" id="team">
-  <div class="sec-head reveal">
-    <h2>الفريق</h2>
-    <p>عشرة طلاب، كل واحد يتولى محوراً من محاور الدراسة. اضغط على الاسم لزيارة صفحته في لينكدإن.</p>
-  </div>
-  <ul class="team" id="teamGrid"></ul>
 </section>
 
 <section class="sec" id="about">
@@ -215,8 +210,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/data.js?v=40"></script>
-<script src="js/app.js?v=31"></script>
+<script src="js/data.js?v=41"></script>
+<script src="js/app.js?v=32"></script>
 <script src="js/posters.js?v=2"></script>
 </body>
 </html>

@@ -158,19 +158,15 @@
   q.addEventListener("input", render);
   render();
 
-  /* ===== الفريق ===== */
-  const grid = $("#teamGrid");
-  const LI = '<svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>';
-  S.team.forEach(m => {
-    const li = el("li", "member reveal");
-    const inner = `<div class="ph">${m.photo ? `<img src="${m.photo}" alt="صورة ${m.name}" loading="lazy">` : m.name.split(" ")[0][0] + (m.name.split(" ")[1] || "")[0]}</div>
-      <div class="m-name">${m.name}</div><div class="m-role">${m.role}</div>
-      <span class="m-in${m.linkedin ? "" : " off"}">${LI}${m.linkedin ? "لينكدإن" : "الحساب قريباً"}</span>`;
-    if (m.linkedin) {
-      const a = el("a", "member-a", inner); a.href = m.linkedin; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.setAttribute("aria-label", `${m.name} على لينكدإن`); li.appendChild(a);
-    } else li.appendChild(el("div", "member-a", inner));
-    grid.appendChild(li);
+  /* ===== الفريق (في الشاشة الترحيبية) ===== */
+  const wt = $("#wTeam");
+  const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>';
+  [...S.team].sort((x, y) => (y.id === "abdullah") - (x.id === "abdullah")).forEach(m => {
+    const li = el("li");
+    const a = el("a", "w-m", `${LI}<span class="w-mt"><b>${m.name}</b><small>${m.role}</small></span>`);
+    a.href = m.linkedin; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", `${m.name} على لينكدإن`);
+    li.appendChild(a); wt.appendChild(li);
   });
 
   /* ===== العارض ===== */
