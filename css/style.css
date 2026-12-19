@@ -301,3 +301,46 @@ html.wl main,html.wl .nav,html.wl .foot{visibility:hidden}
 @font-face{font-family:"Thmanyah Display";font-weight:900;font-display:swap;src:url(../fonts/thmanyahserifdisplay-Black.woff2) format("woff2")}
 @font-face{font-family:"Thmanyah Sans";font-weight:900;font-display:swap;src:url(../fonts/thmanyahsans-Black.woff2) format("woff2")}
 .w-title{font-family:"Thmanyah Display","Plex Arabic",serif;font-weight:900;letter-spacing:-.01em;line-height:1.22;font-size:clamp(38px,6.6vw,72px)}
+
+/* صفحة تقييم اللوحات داخل الموقع */
+.rate{position:fixed;inset:0;z-index:95;overflow-y:auto;background:rgba(246,244,239,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.rate[hidden]{display:none}
+.r-top{position:sticky;top:0;z-index:2;display:flex;padding:12px clamp(12px,3vw,24px)}
+.r-close{background:rgba(0,0,0,.06)}
+.r-close svg{stroke:#1d1d1f}
+.r-in{width:min(100%,660px);margin:0 auto;padding:0 clamp(16px,4vw,24px) 64px}
+.r-card,.r-done{background:#fff;border-radius:var(--r-lg);padding:clamp(22px,4vw,40px);box-shadow:0 30px 70px -34px rgba(30,30,40,.4),0 2px 8px rgba(0,0,0,.05)}
+.r-head{margin-bottom:26px}
+.r-head h2{font-family:"Thmanyah Display","Plex Arabic",serif;font-weight:900;color:#c24432;font-size:clamp(28px,5vw,38px);line-height:1.25;margin-bottom:10px}
+.r-lines{font-size:15px;color:var(--ink2);line-height:1.75}
+.r-team{margin-top:12px;padding-top:12px;border-top:1px solid #ececf0;font-size:14px;color:var(--ink2);line-height:1.8}
+.r-q{border:0;padding:0;margin:0 0 26px;min-width:0}
+.r-q legend,.r-l{display:block;font-size:17px;font-weight:600;line-height:1.55;margin-bottom:12px;padding:0}
+.r-chips{display:flex;flex-wrap:wrap;gap:10px}
+.r-chips input,.r-stars input{position:absolute;opacity:0;pointer-events:none}
+.r-chips label{padding:10px 22px;border-radius:980px;background:var(--bg2);font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.r-chips label:active{transform:scale(.96)}
+.r-chips input:checked+label{background:var(--coral-d);color:#fff}
+.r-chips input:focus-visible+label,.r-stars input:focus-visible+label{outline:3px solid var(--coral);outline-offset:3px}
+.r-stars{display:flex;gap:6px}
+.r-stars label{width:clamp(44px,12vw,54px);height:clamp(44px,12vw,54px);display:grid;place-items:center;border-radius:14px;background:var(--bg2);cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.r-stars label svg{width:60%;height:60%;fill:none;stroke:#8d8d92;stroke-width:1.6;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.r-stars label.on{background:var(--coral-t)}
+.r-stars label.on svg{fill:var(--coral);stroke:var(--coral)}
+.r-stars label:active{transform:scale(.94)}
+.r-scale-l{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--ink3)}
+.r-pick{color:var(--coral-d);font-weight:600}
+.r-err{margin-top:8px;font-size:14px;color:#b3261e}
+.r-note textarea{width:100%;font:inherit;font-size:16px;line-height:1.7;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;resize:vertical;min-height:110px;transition:border-color .2s,box-shadow .2s}
+.r-note textarea:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4px var(--coral-t)}
+.r-fail{font-size:15px;color:#b3261e;margin-bottom:12px}
+.r-submit{width:100%}
+.r-submit:disabled{opacity:.6;pointer-events:none}
+.r-done{text-align:center}
+.r-done[hidden],.r-card[hidden]{display:none}
+.r-done h2{font-family:"Thmanyah Display","Plex Arabic",serif;font-weight:900;font-size:clamp(30px,5vw,40px);margin:18px 0 8px;color:#c24432}
+.r-done p{color:var(--ink2);font-size:18px;margin-bottom:26px}
+.r-check{width:78px;height:78px;border-radius:50%;background:var(--coral-t);margin:6px auto 0;display:grid;place-items:center}
+.r-check svg{width:40px;height:40px;fill:none;stroke:var(--coral-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html.wl .rate .r-card{visibility:visible}
+html.wl .rate{visibility:visible}

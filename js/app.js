@@ -21,15 +21,88 @@
 
   /* ===== شاشة الترحيب ===== */
   const root = document.documentElement, wel = $("#welcome"), wRate = $("#wRate"), wEnter = $("#wEnter"), navRate = $("#navRate");
-  if (S.rateUrl) { wRate.href = S.rateUrl; navRate.href = S.rateUrl; navRate.hidden = false; }
-  else { wRate.removeAttribute("href"); wRate.setAttribute("aria-disabled", "true"); $(".w-go", wRate).textContent = "الرابط قريباً"; }
+  /* التقييم يفتح داخل الموقع (بدون صفحات وسيطة) */
   const enter = () => {
     try { sessionStorage.setItem("entered", "1"); } catch (e) {}
     wel.classList.add("out");
     setTimeout(() => { root.classList.remove("wl"); wel.classList.remove("out"); window.scrollTo(0, 0); }, 480);
   };
   wEnter.addEventListener("click", enter);
+  wRate.addEventListener("click", () => openRate());
+  navRate.addEventListener("click", e => { e.preventDefault(); openRate(); });
   if (root.classList.contains("wl")) setTimeout(() => wEnter.focus({ preventScroll: true }), 300);
+
+
+  /* ===== تقييم اللوحات: نفس أسئلة النموذج الأصلي، وتصل الإجابات إلى ردوده ===== */
+  const R = S.rate, rate = $("#rate"), rForm = $("#rForm"), rDone = $("#rDone");
+  let rateBuilt = false, rateFrom = null;
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.2-4.1 5.8-.8L12 3.6z"/></svg>';
+  const WORDS = ["ضعيف", "مقبول", "جيد", "جيد جداً", "ممتاز"];
+  function buildRate() {
+    if (rateBuilt) return; rateBuilt = true;
+    $("#rTitle").textContent = R.title; $("#rLines").innerHTML = R.lines.join("<br>");
+    $("#rTeam").innerHTML = "<b>عمل الطلاب:</b> " + S.team.map(m => m.name).join(" · ");
+    const fs = $("#rRel"); $("legend", fs).textContent = R.relation.q;
+    const chips = $(".r-chips", fs);
+    R.relation.options.forEach((o, i) => {
+      const id = "rel" + i;
+      chips.insertAdjacentHTML("beforeend", `<input type="radio" name="rel" id="${id}" value="${o}"><label for="${id}">${o}</label>`);
+    });
+    const box = $("#rScales");
+    R.scales.forEach((s, i) => {
+      const f = el("fieldset", "r-q"); f.dataset.entry = s.entry;
+      f.innerHTML = `<legend>${s.q}</legend><div class="r-stars" role="radiogroup">` +
+        [1, 2, 3, 4, 5].map(n => `<input type="radio" name="s${i}" id="s${i}_${n}" value="${n}"><label for="s${i}_${n}" title="${n}"><span class="sr">${n}</span>${STAR}</label>`).join("") +
+        `</div><div class="r-scale-l"><span>1 · ${WORDS[0]}</span><span class="r-pick" aria-live="polite"></span><span>5 · ${WORDS[4]}</span></div><p class="r-err" hidden>هذا السؤال مطلوب</p>`;
+      box.appendChild(f);
+    });
+    $("#rNoteQ").textContent = R.note.q;
+    rForm.addEventListener("change", e => {
+      const t = e.target; if (t.type !== "radio") return;
+      const fsq = t.closest("fieldset"); $(".r-err", fsq).hidden = true;
+      if (t.name.startsWith("s")) {
+        const v = +t.value; fsq.querySelectorAll(".r-stars label").forEach((l, k) => l.classList.toggle("on", k < v));
+        $(".r-pick", fsq).textContent = `${v} · ${WORDS[v - 1]}`;
+      }
+    });
+    rForm.addEventListener("submit", submitRate);
+  }
+  function openRate() {
+    buildRate(); rateFrom = root.classList.contains("wl") ? "welcome" : "site";
+    rate.hidden = false; document.body.classList.add("lock"); rForm.hidden = false; rDone.hidden = true;
+    rate.scrollTop = 0; history.replaceState(null, "", "#/rate");
+    setTimeout(() => $("#rClose").focus({ preventScroll: true }), 50);
+  }
+  function closeRate(goSite) {
+    rate.hidden = true; document.body.classList.remove("lock");
+    history.replaceState(null, "", location.pathname + location.search);
+    if (goSite && root.classList.contains("wl")) enter();
+  }
+  async function submitRate(e) {
+    e.preventDefault();
+    let ok = true; const fd = new FormData();
+    const rel = rForm.querySelector('input[name="rel"]:checked');
+    const relFs = $("#rRel");
+    if (!rel) { ok = false; $(".r-err", relFs).hidden = false; } else fd.append("entry." + R.relation.entry, rel.value);
+    R.scales.forEach((s, i) => {
+      const c = rForm.querySelector(`input[name="s${i}"]:checked`), f = rForm.querySelectorAll("#rScales .r-q")[i];
+      if (!c) { ok = false; $(".r-err", f).hidden = false; } else fd.append("entry." + s.entry, c.value);
+    });
+    if (!ok) { const bad = [...rForm.querySelectorAll(".r-err")].find(x => !x.hidden); if (bad) bad.closest(".r-q").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const note = $("#rNote").value.trim(); if (note) fd.append("entry." + R.note.entry, note);
+    fd.append("fvv", "1"); fd.append("pageHistory", "0");
+    const btn = $("#rSubmit"); btn.disabled = true; btn.textContent = "جارٍ الإرسال…"; $("#rFail").hidden = true;
+    try {
+      await fetch(R.action, { method: "POST", mode: "no-cors", body: fd });
+      rForm.hidden = true; rDone.hidden = false; rate.scrollTop = 0; rForm.reset();
+      rForm.querySelectorAll(".r-stars label.on").forEach(l => l.classList.remove("on")); rForm.querySelectorAll(".r-pick").forEach(p => p.textContent = "");
+    } catch (err) { $("#rFail").hidden = false; }
+    btn.disabled = false; btn.textContent = "إرسال التقييم";
+  }
+  $("#rClose").addEventListener("click", () => closeRate(false));
+  $("#rDetails").addEventListener("click", () => { closeRate(true); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !rate.hidden) closeRate(false); });
+  if (location.hash === "#/rate") { root.classList.add("wl"); openRate(); }
 
   /* ===== الفهرس ===== */
   const tabs = $("#tabs"), toc = $("#toc"), q = $("#q"), none = $("#noresult");
