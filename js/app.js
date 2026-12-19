@@ -4,8 +4,9 @@
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const pad = n => String(n).padStart(3, "0");
   const AR = n => String(n);
-  const slide = p => `slides/${pad(p)}.webp`;
-  const thumb = p => `thumbs/${pad(p)}.webp`;
+  const rv = p => (S.rev && S.rev[p]) ? `?r=${S.rev[p]}` : "";
+  const slide = p => `slides/${pad(p)}.webp${rv(p)}`;
+  const thumb = p => `thumbs/${pad(p)}.webp${rv(p)}`;
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 
   /* ترتيب خطي للفصول والبنود لمعرفة موقع أي شريحة */

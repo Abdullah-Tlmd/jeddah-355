@@ -2,6 +2,7 @@
 // لإضافة حساب لينكدإن أو صورة لطالب: عبّئ linkedin وphoto (مثال: "team/hani.jpg").
 window.SITE = {
   total: 732,
+  rev: { 585: 2 },   // أرقام الشرائح التي استُبدلت صورتها (لتجاوز الذاكرة المؤقتة)
   team: [
     { id: "hani",   name: "هاني صالح بافضل",         role: "استعمالات الأراضي والمخطط العام", linkedin: "https://www.linkedin.com/in/hani-bafadhl-9809a7415", photo: "team/hani.jpg" },
     { id: "abdulelah", name: "عبدالإله جمعان الزهراني", role: "السكان والإسكان",              linkedin: "https://www.linkedin.com/in/abdulelah-al-zahrani-721921349", photo: "" },
