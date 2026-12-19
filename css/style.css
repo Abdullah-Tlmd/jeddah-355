@@ -294,3 +294,6 @@ html.wl main,html.wl .nav,html.wl .foot{visibility:hidden}
 @font-face{font-family:"Lalezar";font-weight:400;font-display:swap;src:url(../fonts/lalezar-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 .w-title{font-family:"Lalezar","Plex Arabic",sans-serif;font-weight:400;letter-spacing:0;line-height:1.28;font-size:clamp(40px,7vw,76px)}
 .w-title{color:var(--coral)}
+/* تباين العنوان فوق منطقة البحر: غطاء أفتح ومرجاني أعمق قليلاً */
+.w-title{color:#c24432}
+.welcome::before{background:rgba(251,251,253,.58)}
