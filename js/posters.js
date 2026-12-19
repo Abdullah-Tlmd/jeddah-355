@@ -4,7 +4,7 @@
   const grid = $("#pGrid"); if (!grid) return;
   list.forEach(p => {
     const li = document.createElement("li");
-    li.className = "reveal";
+    li.className = "reveal in";
     li.innerHTML = `<button class="pcard${p.wide ? " wide" : ""}" data-id="${p.id}">
       <span class="pcard-img"><img src="posters/${p.id}/preview.webp?v=${S.pv || 1}" alt="بوستر ${p.title}" loading="lazy" width="${p.pw}" height="${p.ph}"><span class="pcard-open">فتح بالدقة الكاملة</span></span>
       <span class="pcard-t">${p.title}</span><span class="pcard-s">${p.sub || ""}</span></button>`;
