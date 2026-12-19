@@ -4,7 +4,7 @@
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const pad = n => String(n).padStart(3, "0");
   const AR = n => String(n);
-  const rv = p => (S.rev && S.rev[p]) ? `?r=${S.rev[p]}` : "";
+  const rv = p => { const r = (S.rev && S.rev[p]) || 0, v = p >= 312 ? (S.ver || 0) : 0; return (r || v) ? `?r=${v}.${r}` : ""; };
   const slide = p => `slides/${pad(p)}.webp${rv(p)}`;
   const thumb = p => `thumbs/${pad(p)}.webp${rv(p)}`;
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
