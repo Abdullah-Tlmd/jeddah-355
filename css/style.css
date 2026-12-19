@@ -373,3 +373,8 @@ html.wl .rate{visibility:visible}
 .pv-hint{position:absolute;inset-inline:0;bottom:22px;text-align:center;font-size:14px;color:#d0d0d4;pointer-events:none;transition:opacity .6s}
 .pv-hint.off{opacity:0}
 .pv-zoom{position:absolute;inset-inline-start:16px;bottom:16px;font-size:13px;font-weight:600;background:rgba(0,0,0,.55);padding:5px 11px;border-radius:980px;pointer-events:none}
+
+.nav-home{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--bg2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;border-radius:980px;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.nav-home svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
+.nav-home:hover{background:#e8e8ed}.nav-home:active{transform:scale(.96)}
+@media (max-width:900px){.nav-in{gap:10px}.nav-in .nav-home{margin-inline-start:auto}.nav-in .nav-home+.btn{margin-inline-start:0}}

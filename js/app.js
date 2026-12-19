@@ -31,6 +31,14 @@
   wRate.addEventListener("click", () => openRate());
   navRate.addEventListener("click", e => { e.preventDefault(); openRate(); });
   if (root.classList.contains("wl")) setTimeout(() => wEnter.focus({ preventScroll: true }), 300);
+  /* العودة إلى شاشة البطاقات الأولى من أي مكان في الموقع */
+  $("#navHome").addEventListener("click", () => {
+    ["#vClose", "#rClose", "#pvClose"].forEach(id => { const b = $(id); if (b && b.offsetParent !== null) b.click(); });
+    try { sessionStorage.removeItem("entered"); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0); root.classList.add("wl");
+    setTimeout(() => wEnter.focus({ preventScroll: true }), 300);
+  });
 
 
   /* ===== تقييم اللوحات: نفس أسئلة النموذج الأصلي، وتصل الإجابات إلى ردوده ===== */
