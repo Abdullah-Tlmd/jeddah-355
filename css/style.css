@@ -297,3 +297,7 @@ html.wl main,html.wl .nav,html.wl .foot{visibility:hidden}
 /* تباين العنوان فوق منطقة البحر: غطاء أفتح ومرجاني أعمق قليلاً */
 .w-title{color:#c24432}
 .welcome::before{background:rgba(251,251,253,.58)}
+/* خط ثمانية (Serif Display Black) لعنوان شاشة الترحيب، نفس خط الأرقام في أغلفة العرض */
+@font-face{font-family:"Thmanyah Display";font-weight:900;font-display:swap;src:url(../fonts/thmanyahserifdisplay-Black.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah Sans";font-weight:900;font-display:swap;src:url(../fonts/thmanyahsans-Black.woff2) format("woff2")}
+.w-title{font-family:"Thmanyah Display","Plex Arabic",serif;font-weight:900;letter-spacing:-.01em;line-height:1.22;font-size:clamp(38px,6.6vw,72px)}
