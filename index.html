@@ -3,148 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تقييم وتطوير المخطط العام لمدينة جدة</title>
-<meta name="description" content="عمل استوديو التخطيط (5) بجامعة الملك عبدالعزيز: تحليل الوضع الراهن لمدينة جدة والحلول التفصيلية حتى 2045، مع فهرس تفاعلي لكل الشرائح.">
-<meta name="theme-color" content="#fbfbfd">
+<title>تقييم وتطوير المخطط العام لمدينة جدة 2045</title>
+<meta name="description" content="معرض رقمي لعمل استوديو التخطيط (5) بجامعة الملك عبدالعزيز: أدر الحلقة لتصل إلى كل محور وصاحبه وأعماله في الوضع الراهن والحلول حتى 2045.">
+<meta name="theme-color" content="#d85c4a">
 <meta property="og:title" content="تقييم وتطوير المخطط العام لمدينة جدة">
-<meta property="og:description" content="الوضع الراهن والحلول التفصيلية حتى 2045. تصفح كل الشرائح من الفهرس التفاعلي.">
+<meta property="og:description" content="الوضع الراهن والحلول التفصيلية حتى 2045. أدر الحلقة لتصل إلى كل محور وصاحبه.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://abdullah-tlmd.github.io/jeddah-355/og.jpg?v=29">
 <meta property="og:url" content="https://abdullah-tlmd.github.io/jeddah-355/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://abdullah-tlmd.github.io/jeddah-355/">
-<script>try{if(!sessionStorage.getItem("entered")&&!/#(\/s\/|s=)\d+/.test(location.hash)&&!/[?&]enter=1/.test(location.search))document.documentElement.classList.add("wl")}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem("entered")&&!/#\/(s|p|rate|m)(\/|$)/.test(location.hash)&&!/[?&]enter=1/.test(location.search))document.documentElement.classList.add("wl")}catch(e){}</script>
+<link rel="preload" href="fonts/thmanyahserifdisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cover.webp?v=29" as="image">
-<link rel="stylesheet" href="css/style.css?v=46">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
-<div class="bgmap" aria-hidden="true"><div class="bgmap-in" id="bgImg"><picture><source media="(max-width:700px)" srcset="bg-map-m.webp?v=29"><img src="bg-map.webp?v=29" alt="" width="3333" height="4600"></picture></div></div>
 
-
-<section class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
-  <div class="w-in">
-    <p class="w-kicker">جامعة الملك عبدالعزيز · استوديو التخطيط (5)</p>
-    <h2 class="w-title" id="wTitle">المخطط الاستراتيجي<br>لمدينة جدة&nbsp;2045</h2>
-    <p class="w-sub">اختر ما تريد الاطلاع عليه.</p>
-    <div class="w-cards">
-      <button class="w-card" id="wRate" type="button">
-        <span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg></span>
-        <span class="w-h">قيّم البوسترات</span>
-        <span class="w-p">شاركنا رأيك في عملنا ومرئياتك على البوسترات.</span>
-        <span class="w-go">ابدأ التقييم <i aria-hidden="true">‹</i></span>
+<!-- بوابة الدخول: أول ما يفتح الباركود -->
+<section class="gate" id="gate" aria-labelledby="gTitle">
+  <div class="gate-in">
+    <img class="gate-word" src="img/jeddah-word.svg" alt="جدة" width="204" height="56">
+    <h2 class="gate-t" id="gTitle">المخطط الاستراتيجي لمدينة جدة 2045</h2>
+    <p class="gate-s">جامعة الملك عبدالعزيز · استوديو التخطيط (5)</p>
+    <div class="gate-cards">
+      <button class="gate-c pri" id="gRate" type="button">
+        <span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg></span>
+        <span class="gate-h">قيّم البوسترات</span>
+        <span class="gate-p">شاركنا رأيك في عملنا. سبع خطوات سريعة.</span>
       </button>
-      <button class="w-card" id="wEnter" type="button">
-        <span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
-        <span class="w-h">تفاصيل العمل</span>
-        <span class="w-p">تصفح الفهرس التفاعلي وكل شرائح الدراسة.</span>
-        <span class="w-go">ادخل الموقع <i aria-hidden="true">‹</i></span>
+      <button class="gate-c" id="gEnter" type="button">
+        <span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+        <span class="gate-h">تفاصيل العمل</span>
+        <span class="gate-p">الحلقة والفريق والعرض الكامل واللوحات.</span>
       </button>
-    </div>
-    <div class="w-team">
-      <h3 class="w-th">فريق العمل على لينكدإن</h3>
-      <ul class="w-tl" id="wTeam"></ul>
     </div>
   </div>
+  <div class="orn" aria-hidden="true"></div>
 </section>
 
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top" aria-label="جدة، الصفحة الرئيسية"><span class="brand-mark">جدة</span><span class="brand-sub">URP355</span></a>
-    <nav class="nav-links" aria-label="التنقل الرئيسي">
+<div class="cover" id="top">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="جدة"><img src="img/jeddah-word.svg" alt="جدة" width="102" height="28"></a>
+    <nav class="top-nav" aria-label="التنقل الرئيسي">
       <a href="#index">الفهرس</a>
-      <a href="#posters">البوسترات</a>
-      <a href="#about">عن العمل</a>
-      <a href="#/rate" id="navRate">قيّم البوسترات</a>
+      <a href="#posters">اللوحات</a>
+      <a href="#numbers">بالأرقام</a>
+      <button class="top-btn" id="btnHome" type="button" aria-label="العودة إلى صفحة البداية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>البداية</span></button>
+      <button class="top-btn" id="btnSearch" type="button" aria-label="بحث عن موضوع أو طالب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>بحث</span></button>
+      <button class="top-cta" id="btnDeckTop" type="button">تصفّح العرض</button>
+      <button class="top-cta alt" id="btnRateTop" type="button">قيّم المشروع</button>
     </nav>
-    <button class="nav-home" id="navHome" type="button" aria-label="العودة إلى صفحة البطاقات في البداية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>البداية</button>
-    <button class="btn btn-sm" data-open="1">تصفح العرض</button>
+  </header>
+  <picture class="cover-pic">
+    <img src="cover.webp?v=29" width="1920" height="1080" alt="غلاف المشروع: برج من جدة التاريخية بالروشان وكلمة جدة" fetchpriority="high">
+  </picture>
+  <h1 class="cover-h">تقييم وتطوير المخطط العام لمدينة جدة 2045</h1>
+  <p class="cover-s">جامعة الملك عبدالعزيز · استوديو التخطيط (5) · URP355</p>
+  <div class="orn" aria-hidden="true"></div>
+</div>
+
+<main>
+<section class="stage" id="stage" aria-label="محاور الدراسة وأصحابها">
+  <div class="wheel" id="wheel" role="group" aria-label="حلقة المحاور. اسحب يميناً أو يساراً، أو استخدم الأسهم" tabindex="0">
+    <svg class="ring" id="ring" aria-hidden="true"></svg>
+    <div class="wheel-items" id="wheelItems"></div>
+    <button class="wnav wnav-r" id="wPrev" type="button" aria-label="المحور السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="wnav wnav-l" id="wNext" type="button" aria-label="المحور التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
-</header>
 
-<main id="top">
-
-<section class="hero">
-  <p class="hero-kicker">جامعة الملك عبدالعزيز · استوديو التخطيط (5)</p>
-  <h1 class="hero-title">تقييم وتطوير المخطط العام<br><span class="accent">لمدينة جدة</span></h1>
-  <p class="hero-sub">ثلاثة أقسام تأخذك من الوضع الراهن في جدة إلى حلولها التفصيلية حتى 2045. افتح البند الذي يهمك وانتقل إليه مباشرة.</p>
-  <div class="hero-cta">
-    <button class="btn btn-lg" data-open="1">ابدأ من الغلاف</button>
-    <a class="link-arrow" href="#index">الفهرس التفاعلي</a>
+  <div class="person" id="person" aria-live="polite">
+    <div class="p-swap" id="pSwap">
+      <h2 class="p-item" id="pItem"></h2>
+      <div class="p-photo"><img id="pPhoto" src="team/hani.jpg" alt="" width="240" height="240"></div>
+      <p class="p-name" id="pName"></p>
+      <a class="p-li" id="pLi" target="_blank" rel="noopener noreferrer"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg></span><span dir="ltr">(LinkedIn)</span></a>
+      <div class="p-works" id="pWorks"></div>
+    </div>
   </div>
-  <button class="hero-shot reveal" data-open="1" aria-label="فتح العرض من الغلاف">
-    <img src="cover.webp?v=29" width="1920" height="1080" alt="غلاف جدة: برج من البلد التاريخي بالروشان والخط العربي" fetchpriority="high">
-  </button>
-</section>
-
-<section class="facts" aria-label="جدة بالأرقام: 2045 مقابل 2026">
-  <div class="fact reveal"><span class="fact-t">عدد السكان</span><b class="f45">6.2<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>نسمة</span><span class="fact-n"><i class="yr y26">2026</i>4.2 مليون</span></div>
-  <div class="fact reveal"><span class="fact-t">الوظائف</span><b class="f45">2.86<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>وظيفة</span><span class="fact-n"><i class="yr y26">2026</i>1.94 مليون</span></div>
-  <div class="fact reveal"><span class="fact-t">المراكز الوظيفية</span><b class="f45">3<small>مراكز</small></b><span class="fact-y"><i class="yr y45">2045</i>البلد وبرج جدة والخمرة</span><span class="fact-n"><i class="yr y26">2026</i>منطقة ضغط واحدة</span></div>
-  <div class="fact reveal"><span class="fact-t">شبكة المترو</span><b class="f45">307<small>كم</small></b><span class="fact-y"><i class="yr y45">2045</i>8 خطوط و155 محطة</span><span class="fact-n"><i class="yr y26">2026</i>قيد التخطيط</span></div>
-  <div class="fact reveal"><span class="fact-t">مسارات الحافلات</span><b class="f45">26<small>مساراً</small></b><span class="fact-y"><i class="yr y45">2045</i>بثلاث فئات</span><span class="fact-n"><i class="yr y26">2026</i>14 مساراً</span></div>
+  <p class="resume" id="resume" hidden></p>
 </section>
 
 <section class="sec" id="index">
-  <div class="sec-head reveal">
-    <h2>الفهرس التفاعلي</h2>
-    <p>اختر الموضوع، مثل الكهرباء أو السيول أو الخدمات الدينية، وسينتقل العرض إلى غلافه مباشرة.</p>
+  <div class="sec-h"><h2>الفهرس الكامل</h2><p>اختر قسماً، ثم الفصل الذي يهمك. كل فصل يفتح من غلافه.</p></div>
+  <div class="idx-tools">
+    <div class="tabs" id="tabs" role="tablist" aria-label="أقسام الفهرس"></div>
   </div>
-  <div class="index-tools reveal">
-    <div class="seg" role="tablist" id="tabs" aria-label="أقسام الفهرس"></div>
-    <label class="search"><span class="sr">ابحث في الفهرس</span>
-      <input id="q" type="search" placeholder="ابحث: كهرباء، سيول، مماشي…" autocomplete="off">
-    </label>
-  </div>
-  <div id="toc" class="toc"></div>
-  <p id="noresult" class="noresult" hidden>ما وجدنا بنداً بهذا الاسم. جرّب كلمة أقصر.</p>
+  <div class="idx-list" id="toc"></div>
 </section>
 
-<section class="sec" id="posters">
-  <div class="sec-head reveal">
-    <h2>البوسترات</h2>
-    <p>اللوحات كما طُبعت. افتح أي بوستر وقرّب بإصبعين أو بعجلة الفأرة، وتظهر التفاصيل بدقتها الكاملة.</p>
-  </div>
-  <ul class="pgrid" id="pGrid"></ul>
+<section class="sec sec-warm" id="posters">
+  <div class="sec-h"><h2>معرض اللوحات</h2><p>اسحب لاستعراض اللوحات. افتح أي لوحة وقرّب لتقرأ الخرائط والأرقام بدقتها الكاملة.</p></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="معرض اللوحات"></div>
 </section>
 
-<section class="sec" id="about">
+<section class="sec" id="numbers">
+  <div class="sec-h"><h2>جدة بالأرقام</h2><p>الوضع في 2026 وما تستهدفه الدراسة في 2045.</p></div>
+  <div class="facts" id="facts">
+    <div class="fact"><span class="fact-t">عدد السكان</span><b class="f45">6.2<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>نسمة</span><span class="fact-n"><i class="yr y26">2026</i>4.2 مليون</span></div>
+    <div class="fact"><span class="fact-t">الوظائف</span><b class="f45">2.86<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>وظيفة</span><span class="fact-n"><i class="yr y26">2026</i>1.94 مليون</span></div>
+    <div class="fact"><span class="fact-t">المراكز الوظيفية</span><b class="f45">3<small>مراكز</small></b><span class="fact-y"><i class="yr y45">2045</i>البلد وبرج جدة والخمرة</span><span class="fact-n"><i class="yr y26">2026</i>منطقة ضغط واحدة</span></div>
+    <div class="fact"><span class="fact-t">شبكة المترو</span><b class="f45">307<small>كم</small></b><span class="fact-y"><i class="yr y45">2045</i>8 خطوط و155 محطة</span><span class="fact-n"><i class="yr y26">2026</i>قيد التخطيط</span></div>
+    <div class="fact"><span class="fact-t">مسارات الحافلات</span><b class="f45">26<small>مساراً</small></b><span class="fact-y"><i class="yr y45">2045</i>بثلاث فئات</span><span class="fact-n"><i class="yr y26">2026</i>14 مساراً</span></div>
+  </div>
+</section>
+
+<section class="sec sec-coral" id="about">
   <div class="about">
-    <div class="about-text reveal">
-      <h2>ما الذي نفعله في جدة؟</h2>
-      <p>تقيّم الدراسة المخطط العام الحالي لمدينة جدة وتسأل إلى أي مدى يلبي احتياجات المدينة الحالية والمستقبلية. ثم تقترح حلولاً تفصيلية لكل محور حتى عام 2045.</p>
-      <p>تشمل الدراسة أحد عشر محوراً مترابطاً: المدينة والإنسان والهوية، والحركة والخدمات العامة، والبنية والبيئة الطبيعية.</p>
-      <button class="btn btn-ghost" data-open="6">اقرأ السؤال الرئيسي للدراسة</button>
+    <h2>ما الذي نفعله في جدة؟</h2>
+    <p>تقيّم الدراسة المخطط العام الحالي لمدينة جدة وتسأل إلى أي مدى يلبي احتياجات المدينة الحالية والمستقبلية. ثم تقترح حلولاً تفصيلية لكل محور حتى عام 2045.</p>
+    <div class="about-cta">
+      <button class="btn-w" id="btnDeck2" type="button">تصفّح العرض الكامل</button>
+      <button class="btn-w line" id="btnRate2" type="button">قيّم المشروع واللوحات</button>
     </div>
-    <button class="about-shot reveal" data-open="6" aria-label="فتح شريحة السؤال الرئيسي">
-      <img src="thumbs/006.webp" loading="lazy" width="480" height="270" alt="شريحة السؤال الرئيسي ونطاق الدراسة">
-    </button>
   </div>
 </section>
-
 </main>
 
 <footer class="foot">
-  <div class="foot-in">
-    <div>
-      <p class="foot-title">تقييم وتطوير المخطط العام لمدينة جدة</p>
-      <p>استوديو التخطيط (5): استوديو البنية العمرانية · URP355</p>
-      <p>كلية العمارة والتخطيط · قسم التخطيط الحضري والإقليمي · جامعة الملك عبدالعزيز</p>
-    </div>
-    <div>
-      <p>إشراف: أ.د. عبدالقادر مراد</p>
-      <p>العام الدراسي 2026–2027</p>
-    </div>
-  </div>
+  <p class="foot-title">تقييم وتطوير المخطط العام لمدينة جدة</p>
+  <p>استوديو التخطيط (5): استوديو البنية العمرانية · URP355</p>
+  <p>كلية العمارة والتخطيط · قسم التخطيط الحضري والإقليمي · جامعة الملك عبدالعزيز</p>
+  <p>إشراف: أ.د. عبدالقادر مراد · العام الدراسي 2026–2027</p>
 </footer>
 
+<nav class="dock" id="dock" aria-label="الوصول السريع">
+  <button class="dock-b" id="btnDeck" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg><span>تصفّح العرض</span></button>
+  <a class="dock-b" href="#posters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>اللوحات</span></a>
+  <button class="dock-b pri" id="btnRate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg><span>قيّم المشروع</span></button>
+</nav>
 
+<!-- البحث -->
+<div class="sheet" id="search" role="dialog" aria-modal="true" aria-label="بحث" hidden>
+  <div class="sheet-in">
+    <div class="s-row"><input id="sq" type="search" placeholder="ابحث باسم موضوع أو طالب" autocomplete="off" aria-label="ابحث"><button class="s-x" id="sClose" type="button" aria-label="إغلاق">إغلاق</button></div>
+    <div class="s-res" id="sRes"></div>
+  </div>
+</div>
 
+<!-- معرض اللوحة المكبّرة -->
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
   <div class="pv-top">
     <button class="pv-btn" id="pvClose" aria-label="إغلاق">&#10005;</button>
     <div class="pv-name"><b id="pvTitle"></b><span id="pvSub"></span></div>
     <div class="pv-tools">
+      <button class="pv-btn" id="pvPrev" aria-label="اللوحة السابقة">&rsaquo;</button>
+      <button class="pv-btn" id="pvNext" aria-label="اللوحة التالية">&lsaquo;</button>
       <button class="pv-btn" id="pvOut" aria-label="تصغير">&minus;</button>
       <button class="pv-btn" id="pvIn" aria-label="تكبير">+</button>
       <button class="pv-btn pv-txt" id="pvFit">ملاءمة</button>
@@ -155,27 +161,21 @@
   <div class="pv-hint" id="pvHint">قرّب بإصبعين أو اسحب للتنقل</div>
   <div class="pv-zoom" id="pvZoom"></div>
 </div>
-<section class="rate" id="rate" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
-  <div class="r-top"><button class="v-btn r-close" id="rClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="r-in">
-    <form class="r-card" id="rForm" novalidate>
-      <header class="r-head">
-        <h2 id="rTitle"></h2>
-        <p class="r-lines" id="rLines"></p>
-        <p class="r-team" id="rTeam"></p>
-      </header>
-      <fieldset class="r-q" id="rRel"><legend></legend><div class="r-chips" role="radiogroup"></div><p class="r-err" hidden>هذا السؤال مطلوب</p></fieldset>
-      <div id="rScales"></div>
-      <label class="r-q r-note"><span class="r-l" id="rNoteQ"></span><textarea id="rNote" rows="4" maxlength="1500" placeholder="اكتب ملاحظتك هنا (اختياري)"></textarea></label>
-      <p class="r-fail" id="rFail" hidden>تعذّر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة ثانية.</p>
-      <button class="btn btn-lg r-submit" id="rSubmit" type="submit">إرسال التقييم</button>
-    </form>
-    <div class="r-done" id="rDone" hidden>
-      <div class="r-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>شكراً لتقييمك</h2>
-      <p>وصل رأيك، وهو يساعدنا على تطوير العمل.</p>
-      <button class="btn btn-lg" id="rDetails" type="button">تفاصيل العمل</button>
-    </div>
+
+<!-- التقييم: سؤال واحد في كل خطوة -->
+<section class="rt" id="rt" role="dialog" aria-modal="true" aria-labelledby="rtTitle" hidden>
+  <div class="rt-in">
+    <header class="rt-top">
+      <button class="rt-x" id="rtClose" type="button" aria-label="إغلاق التقييم">&#10005;</button>
+      <div class="rt-prog" id="rtProg" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="rtBar"></i></div>
+      <span class="rt-n" id="rtN"></span>
+    </header>
+    <div class="rt-body" id="rtBody"></div>
+    <footer class="rt-foot">
+      <button class="rt-back" id="rtBack" type="button">رجوع</button>
+      <button class="rt-next" id="rtNext" type="button">التالي</button>
+    </footer>
+    <p class="rt-fail" id="rtFail" role="alert" hidden>تعذّر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة ثانية.</p>
   </div>
 </section>
 
@@ -186,19 +186,25 @@
     <div class="v-title"><b id="vChapter"></b><span id="vItem"></span></div>
     <div class="v-actions">
       <span class="v-count" id="vCount" aria-live="polite"></span>
-      <button class="v-btn" id="vMenu" aria-label="الفهرس" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="v-btn" id="vMenu" aria-label="فهرس القسم" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="v-btn" id="vRot" aria-label="تدوير الشريحة لتملأ الشاشة" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 8l-2 2 2 2M2 10h4"/></svg></button>
       <button class="v-btn" id="vZoom" aria-label="تكبير"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></button>
       <button class="v-btn" id="vFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="v-btn" id="vShare" aria-label="نسخ رابط الشريحة"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
     </div>
   </div>
+  <div class="v-range" id="vRange" hidden>
+    <button id="rBack" type="button"></button>
+    <button id="rOther" type="button"></button>
+    <button id="rAll" type="button">العرض الكامل</button>
+  </div>
   <div class="v-main">
     <button class="v-arrow v-prev" id="vPrev" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="v-stage" id="vStage"></div>
     <button class="v-arrow v-next" id="vNext" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <aside class="v-panel" id="vPanel" aria-label="فهرس العرض"><div id="vToc"></div></aside>
+    <aside class="v-panel" id="vPanel" aria-label="فهرس القسم"><div id="vToc"></div></aside>
   </div>
+  <div class="v-end" id="vEnd" hidden><span>نهاية القسم</span><button id="eOther" type="button"></button><button id="eBack" type="button"></button></div>
   <div class="v-hint" id="vHint" hidden><span>الشريحة أوضح مع تدويرها</span><button id="vHintGo">دوّرها</button><button id="vHintX" aria-label="إخفاء">×</button></div>
   <div class="v-foot">
     <button class="v-pn" id="vPrev2" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -211,7 +217,12 @@
 </div>
 
 <script src="js/data.js?v=43"></script>
-<script src="js/app.js?v=33"></script>
-<script src="js/posters.js?v=2"></script>
+<script src="js/icons.js?v=2"></script>
+<script src="js/model.js?v=2"></script>
+<script src="js/viewer.js?v=2"></script>
+<script src="js/wheel.js?v=2"></script>
+<script src="js/gallery.js?v=2"></script>
+<script src="js/rate.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

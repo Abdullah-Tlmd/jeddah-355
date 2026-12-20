@@ -6,6 +6,25 @@
   const AR = x => String(x).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   const norm = s => (s || "").replace(/[\u064B-\u065F\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase().trim();
 
+  /* بوابة الدخول: التقييم أو تفاصيل العمل */
+  const root = document.documentElement, gate = $("#gate");
+  J.enter = () => {
+    try { sessionStorage.setItem("entered", "1"); } catch (e) {}
+    if (!root.classList.contains("wl")) return;
+    gate.classList.add("out");
+    setTimeout(() => { root.classList.remove("wl"); gate.classList.remove("out"); scrollTo(0, 0); }, 420);
+  };
+  $("#gEnter").addEventListener("click", J.enter);
+  $("#gRate").addEventListener("click", () => J.openRate());
+  if (root.classList.contains("wl")) setTimeout(() => $("#gRate").focus({ preventScroll: true }), 300);
+  $("#btnHome").addEventListener("click", () => {
+    ["#vClose", "#rtClose", "#pvClose"].forEach(id => { const b = $(id); if (b && b.offsetParent !== null) b.click(); });
+    try { sessionStorage.removeItem("entered"); sessionStorage.removeItem("jd2.m"); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0); root.classList.add("wl"); J.wheel.goTo("hani", true);
+    setTimeout(() => $("#gRate").focus({ preventScroll: true }), 300);
+  });
+
   /* الوصول السريع إلى العرض والتقييم من كل مكان */
   J.openDeck = () => J.viewer.open(1, null);
   ["#btnDeck", "#btnDeckTop", "#btnDeck2"].forEach(s => $(s).addEventListener("click", J.openDeck));

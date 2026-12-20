@@ -149,9 +149,9 @@
   geometry();
   const fromHash = () => { const m = location.hash.match(/^#\/m\/([\w-]+)/); return m && J.byId[m[1]] ? m[1] : null; };
   let first = fromHash(); try { first = first || sessionStorage.getItem("jd2.m"); } catch (e) {}
-  first = J.byId[first] ? first : "abdullah";
+  first = J.byId[first] ? first : "hani";
   pos = J.byId[first].i; layout();
 
-  J.wheel = { goTo: id => { if (J.byId[id]) goTo(J.byId[id].i); }, active: () => items[mod(Math.round(pos), n)], layout, get pos() { return pos; } };
+  J.wheel = { goTo: (id, inst) => { if (J.byId[id]) goTo(J.byId[id].i, inst); }, active: () => items[mod(Math.round(pos), n)], layout, get pos() { return pos; } };
   addEventListener("hashchange", () => { const m = fromHash(); if (m && m !== items[mod(Math.round(pos), n)].id) J.wheel.goTo(m); });
 })();

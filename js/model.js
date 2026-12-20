@@ -16,8 +16,8 @@
   const PART_LABEL = { analysis: "الوضع الراهن والتحليل", solutions: "الحلول الاستراتيجية التفصيلية" };
   const pad = n => String(n).padStart(3, "0");
   const rv = p => { const r = (S.rev && S.rev[p]) || 0, v = p >= 312 ? (S.ver || 0) : 0; return (r || v) ? `?r=${v}.${r}` : ""; };
-  const slide = p => `../slides/${pad(p)}.webp${rv(p)}`;
-  const thumb = p => `../thumbs/${pad(p)}.webp${rv(p)}`;
+  const slide = p => `slides/${pad(p)}.webp${rv(p)}`;
+  const thumb = p => `thumbs/${pad(p)}.webp${rv(p)}`;
 
   const chapPages = [...new Set(S.parts.flatMap(pt => pt.chapters.map(c => c[1])))].sort((a, b) => a - b);
   const nextChapter = p => chapPages.find(x => x > p) || TOTAL + 1;
@@ -35,7 +35,7 @@
   }
   const items = S.team.map((m, i) => {
     const meta = META[m.id];
-    return { i, id: m.id, name: m.name, role: m.role, linkedin: m.linkedin, photo: "../" + m.photo,
+    return { i, id: m.id, name: m.name, role: m.role, linkedin: m.linkedin, photo: m.photo,
       icon: meta.icon, short: meta.short, title: meta.full || m.role,
       analysis: section(m, "analysis"), solutions: section(m, "solutions") };
   });

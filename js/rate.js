@@ -61,7 +61,7 @@
     $("#rtTitle").focus({ preventScroll: true });
   }
   body.addEventListener("click", e => {
-    const g = e.target.closest("[data-go]"); if (!g) return; close();
+    const g = e.target.closest("[data-go]"); if (!g) return; close(); J.enter && J.enter();
     if (g.dataset.go === "posters") document.getElementById("posters").scrollIntoView({ behavior: "smooth" }); else J.openDeck && J.openDeck();
   });
 

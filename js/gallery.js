@@ -3,7 +3,7 @@
   const J = window.JD, S = J.S, list = S.posters || [];
   const $ = s => document.querySelector(s);
   const gal = $("#gal"); if (!gal) return;
-  const base = "../posters/";
+  const base = "posters/";
   list.forEach((p, i) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "gp" + (p.wide ? " wide" : ""); b.dataset.id = p.id;
     b.style.setProperty("--ar", (p.pw / p.ph).toFixed(4));
