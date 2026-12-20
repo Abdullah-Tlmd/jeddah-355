@@ -377,3 +377,14 @@ html.wl .rate{visibility:visible}
 .w-m small{font-size:13px;color:var(--ink2);line-height:1.45;margin-top:3px}
 .w-m:hover b{color:var(--coral)}
 @media (max-width:760px){.w-tl{grid-template-columns:repeat(2,1fr)}}
+
+/* الأرقام الأساسية: 2045 بالمرجاني و2026 بالأسود */
+.fact b.f45{color:var(--coral)}
+.fact b.f45 small{color:var(--coral-d)}
+.fact .yr{display:inline-block;font-style:normal;font-size:12px;font-weight:700;line-height:1;padding:4px 9px;border-radius:99px;margin-inline-end:8px;color:#fff;vertical-align:middle;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.fact .y45{background:var(--coral)}
+.fact .y26{background:#1d1d1f}
+.fact-y{color:var(--coral-d)!important;font-weight:600}
+.fact-n{color:#1d1d1f!important;font-weight:600;border-top-color:rgba(0,0,0,.14)!important}
+.fact .yr{display:table;margin:0 auto 6px}
+.fact-y,.fact-n{line-height:1.5}
