@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقييم وتطوير المخطط العام لمدينة جدة 2045</title>
+<meta name="description" content="معرض رقمي لعمل استوديو التخطيط (5) بجامعة الملك عبدالعزيز: أدر الحلقة لتصل إلى كل محور وصاحبه وأعماله في الوضع الراهن والحلول حتى 2045.">
+<meta name="theme-color" content="#d85c4a">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/thmanyahserifdisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../cover.webp?v=29" as="image">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+
+<div class="cover" id="top">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="جدة"><img src="img/jeddah-word.svg" alt="جدة" width="102" height="28"></a>
+    <nav class="top-nav" aria-label="التنقل الرئيسي">
+      <a href="#index">الفهرس</a>
+      <a href="#posters">اللوحات</a>
+      <a href="#numbers">بالأرقام</a>
+      <button class="top-btn" id="btnSearch" type="button" aria-label="بحث عن موضوع أو طالب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg><span>بحث</span></button>
+      <button class="top-cta" id="btnDeckTop" type="button">تصفّح العرض</button>
+      <button class="top-cta alt" id="btnRateTop" type="button">قيّم المشروع</button>
+    </nav>
+  </header>
+  <picture class="cover-pic">
+    <img src="../cover.webp?v=29" width="1920" height="1080" alt="غلاف المشروع: برج من جدة التاريخية بالروشان وكلمة جدة" fetchpriority="high">
+  </picture>
+  <h1 class="cover-h">تقييم وتطوير المخطط العام لمدينة جدة 2045</h1>
+  <p class="cover-s">جامعة الملك عبدالعزيز · استوديو التخطيط (5) · URP355</p>
+  <div class="orn" aria-hidden="true"></div>
+</div>
+
+<main>
+<section class="stage" id="stage" aria-label="محاور الدراسة وأصحابها">
+  <div class="wheel" id="wheel" role="group" aria-label="حلقة المحاور. اسحب يميناً أو يساراً، أو استخدم الأسهم" tabindex="0">
+    <svg class="ring" id="ring" aria-hidden="true"></svg>
+    <div class="wheel-items" id="wheelItems"></div>
+    <button class="wnav wnav-r" id="wPrev" type="button" aria-label="المحور السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="wnav wnav-l" id="wNext" type="button" aria-label="المحور التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+
+  <div class="person" id="person" aria-live="polite">
+    <div class="p-swap" id="pSwap">
+      <h2 class="p-item" id="pItem"></h2>
+      <div class="p-photo"><img id="pPhoto" src="../team/abdullah.jpg" alt="" width="240" height="240"></div>
+      <p class="p-name" id="pName"></p>
+      <a class="p-li" id="pLi" target="_blank" rel="noopener noreferrer"><span class="li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg></span><span>حسابه في لينكدإن</span></a>
+      <div class="p-works" id="pWorks"></div>
+    </div>
+  </div>
+  <p class="resume" id="resume" hidden></p>
+</section>
+
+<section class="sec" id="index">
+  <div class="sec-h"><h2>الفهرس الكامل</h2><p>اختر قسماً، ثم الفصل الذي يهمك. كل فصل يفتح من غلافه.</p></div>
+  <div class="idx-tools">
+    <div class="tabs" id="tabs" role="tablist" aria-label="أقسام الفهرس"></div>
+  </div>
+  <div class="idx-list" id="toc"></div>
+</section>
+
+<section class="sec sec-warm" id="posters">
+  <div class="sec-h"><h2>معرض اللوحات</h2><p>اسحب لاستعراض اللوحات. افتح أي لوحة وقرّب لتقرأ الخرائط والأرقام بدقتها الكاملة.</p></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="معرض اللوحات"></div>
+</section>
+
+<section class="sec" id="numbers">
+  <div class="sec-h"><h2>جدة بالأرقام</h2><p>الوضع في 2026 وما تستهدفه الدراسة في 2045.</p></div>
+  <div class="facts" id="facts">
+    <div class="fact"><span class="fact-t">عدد السكان</span><b class="f45">6.2<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>نسمة</span><span class="fact-n"><i class="yr y26">2026</i>4.2 مليون</span></div>
+    <div class="fact"><span class="fact-t">الوظائف</span><b class="f45">2.86<small>مليون</small></b><span class="fact-y"><i class="yr y45">2045</i>وظيفة</span><span class="fact-n"><i class="yr y26">2026</i>1.94 مليون</span></div>
+    <div class="fact"><span class="fact-t">المراكز الوظيفية</span><b class="f45">3<small>مراكز</small></b><span class="fact-y"><i class="yr y45">2045</i>البلد وبرج جدة والخمرة</span><span class="fact-n"><i class="yr y26">2026</i>منطقة ضغط واحدة</span></div>
+    <div class="fact"><span class="fact-t">شبكة المترو</span><b class="f45">307<small>كم</small></b><span class="fact-y"><i class="yr y45">2045</i>8 خطوط و155 محطة</span><span class="fact-n"><i class="yr y26">2026</i>قيد التخطيط</span></div>
+    <div class="fact"><span class="fact-t">مسارات الحافلات</span><b class="f45">26<small>مساراً</small></b><span class="fact-y"><i class="yr y45">2045</i>بثلاث فئات</span><span class="fact-n"><i class="yr y26">2026</i>14 مساراً</span></div>
+  </div>
+</section>
+
+<section class="sec sec-coral" id="about">
+  <div class="about">
+    <h2>ما الذي نفعله في جدة؟</h2>
+    <p>تقيّم الدراسة المخطط العام الحالي لمدينة جدة وتسأل إلى أي مدى يلبي احتياجات المدينة الحالية والمستقبلية. ثم تقترح حلولاً تفصيلية لكل محور حتى عام 2045.</p>
+    <div class="about-cta">
+      <button class="btn-w" id="btnDeck2" type="button">تصفّح العرض الكامل</button>
+      <button class="btn-w line" id="btnRate2" type="button">قيّم المشروع واللوحات</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-title">تقييم وتطوير المخطط العام لمدينة جدة</p>
+  <p>استوديو التخطيط (5): استوديو البنية العمرانية · URP355</p>
+  <p>كلية العمارة والتخطيط · قسم التخطيط الحضري والإقليمي · جامعة الملك عبدالعزيز</p>
+  <p>إشراف: أ.د. عبدالقادر مراد · العام الدراسي 2026–2027</p>
+</footer>
+
+<nav class="dock" id="dock" aria-label="الوصول السريع">
+  <button class="dock-b" id="btnDeck" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg><span>تصفّح العرض</span></button>
+  <a class="dock-b" href="#posters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>اللوحات</span></a>
+  <button class="dock-b pri" id="btnRate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg><span>قيّم المشروع</span></button>
+</nav>
+
+<!-- البحث -->
+<div class="sheet" id="search" role="dialog" aria-modal="true" aria-label="بحث" hidden>
+  <div class="sheet-in">
+    <div class="s-row"><input id="sq" type="search" placeholder="ابحث باسم موضوع أو طالب" autocomplete="off" aria-label="ابحث"><button class="s-x" id="sClose" type="button" aria-label="إغلاق">إغلاق</button></div>
+    <div class="s-res" id="sRes"></div>
+  </div>
+</div>
+
+<!-- معرض اللوحة المكبّرة -->
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-top">
+    <button class="pv-btn" id="pvClose" aria-label="إغلاق">&#10005;</button>
+    <div class="pv-name"><b id="pvTitle"></b><span id="pvSub"></span></div>
+    <div class="pv-tools">
+      <button class="pv-btn" id="pvPrev" aria-label="اللوحة السابقة">&rsaquo;</button>
+      <button class="pv-btn" id="pvNext" aria-label="اللوحة التالية">&lsaquo;</button>
+      <button class="pv-btn" id="pvOut" aria-label="تصغير">&minus;</button>
+      <button class="pv-btn" id="pvIn" aria-label="تكبير">+</button>
+      <button class="pv-btn pv-txt" id="pvFit">ملاءمة</button>
+      <button class="pv-btn pv-txt" id="pv100">100٪</button>
+    </div>
+  </div>
+  <div class="pv-stage" id="pvStage"><div class="pv-world" id="pvWorld"></div></div>
+  <div class="pv-hint" id="pvHint">قرّب بإصبعين أو اسحب للتنقل</div>
+  <div class="pv-zoom" id="pvZoom"></div>
+</div>
+
+<!-- التقييم: سؤال واحد في كل خطوة -->
+<section class="rt" id="rt" role="dialog" aria-modal="true" aria-labelledby="rtTitle" hidden>
+  <div class="rt-in">
+    <header class="rt-top">
+      <button class="rt-x" id="rtClose" type="button" aria-label="إغلاق التقييم">&#10005;</button>
+      <div class="rt-prog" id="rtProg" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="rtBar"></i></div>
+      <span class="rt-n" id="rtN"></span>
+    </header>
+    <div class="rt-body" id="rtBody"></div>
+    <footer class="rt-foot">
+      <button class="rt-back" id="rtBack" type="button">رجوع</button>
+      <button class="rt-next" id="rtNext" type="button">التالي</button>
+    </footer>
+    <p class="rt-fail" id="rtFail" role="alert" hidden>تعذّر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة ثانية.</p>
+  </div>
+</section>
+
+<!-- عارض الشرائح -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="عارض الشرائح" hidden>
+  <div class="v-bar">
+    <button class="v-btn" id="vClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="v-title"><b id="vChapter"></b><span id="vItem"></span></div>
+    <div class="v-actions">
+      <span class="v-count" id="vCount" aria-live="polite"></span>
+      <button class="v-btn" id="vMenu" aria-label="فهرس القسم" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="v-btn" id="vRot" aria-label="تدوير الشريحة لتملأ الشاشة" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 8l-2 2 2 2M2 10h4"/></svg></button>
+      <button class="v-btn" id="vZoom" aria-label="تكبير"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></button>
+      <button class="v-btn" id="vFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="v-btn" id="vShare" aria-label="نسخ رابط الشريحة"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+    </div>
+  </div>
+  <div class="v-range" id="vRange" hidden>
+    <button id="rBack" type="button"></button>
+    <button id="rOther" type="button"></button>
+    <button id="rAll" type="button">العرض الكامل</button>
+  </div>
+  <div class="v-main">
+    <button class="v-arrow v-prev" id="vPrev" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="v-stage" id="vStage"></div>
+    <button class="v-arrow v-next" id="vNext" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <aside class="v-panel" id="vPanel" aria-label="فهرس القسم"><div id="vToc"></div></aside>
+  </div>
+  <div class="v-end" id="vEnd" hidden><span>نهاية القسم</span><button id="eOther" type="button"></button><button id="eBack" type="button"></button></div>
+  <div class="v-hint" id="vHint" hidden><span>الشريحة أوضح مع تدويرها</span><button id="vHintGo">دوّرها</button><button id="vHintX" aria-label="إخفاء">×</button></div>
+  <div class="v-foot">
+    <button class="v-pn" id="vPrev2" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="v-prog"><i id="vBar"></i></div>
+    <span class="v-cnt" id="vCnt2"></span>
+    <button class="v-pn" id="vNext2" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <div class="v-strip" id="vStrip" aria-label="الشرائح المصغرة"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="../js/data.js?v=43"></script>
+<script src="js/icons.js?v=1"></script>
+<script src="js/model.js?v=1"></script>
+<script src="js/viewer.js?v=1"></script>
+<script src="js/wheel.js?v=1"></script>
+<script src="js/posters.js?v=1"></script>
+<script src="js/rate.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
